@@ -1,78 +1,93 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { CV_FILENAME, CV_URL } from '../../data/cv'
+import { useState, useEffect } from 'react'
+import { Menu, X } from 'lucide-react'
 
 const links = [
-  { label: 'Parcours', section: 'about' },
-  { label: 'Cas pratiques', section: 'cases' },
-  { label: 'Budget', section: 'budget' },
-  { label: 'Lexique PM', section: 'lexique' },
-  { label: 'Contact', section: 'contact' },
+  { href: '#about', label: 'Parcours' },
+  { href: '#cases', label: 'Cas pratiques' },
+  { href: '#budget', label: 'Budget' },
+  { href: '#lexique', label: 'Lexique PM' },
+  { href: '#contact', label: 'Contact' },
 ]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
+    const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollTo = (section: string) => {
-    setMenuOpen(false)
-    document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-      <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border px-3 shadow-[0_12px_40px_rgba(68,55,68,.08)] backdrop-blur-xl transition-all sm:px-4"
-        style={{ background: scrolled ? 'rgba(255,250,247,.92)' : 'rgba(255,250,247,.72)', borderColor: 'rgba(234,223,225,.9)' }}
-      >
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="group flex items-center gap-2.5" aria-label="Retour en haut">
-          <span className="relative flex h-10 w-10 overflow-hidden rounded-full shadow-sm ring-2 ring-[#eadfe1] transition-transform group-hover:-rotate-6">
-            <img src="/liora-toledano.png" alt="Liora Toledano" className="h-full w-full object-cover object-top" />
-          </span>
-          <span className="hidden text-sm font-bold sm:block">Liora Toledano</span>
-        </button>
+    <header
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      style={{
+        background: scrolled ? 'rgba(13,12,12,0.95)' : 'transparent',
+        borderBottom: scrolled ? '1px solid var(--color-border)' : '1px solid transparent',
+        backdropFilter: scrolled ? 'blur(8px)' : 'none',
+      }}
+    >
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 md:px-10">
+        <a href="#" className="font-display text-lg font-bold tracking-tight hover:opacity-70 transition-opacity">
+          L<span style={{ color: 'var(--color-accent)' }}>.</span>T
+        </a>
 
-        <div className="hidden items-center gap-0.5 lg:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
-            <button key={link.section} onClick={() => scrollTo(link.section)} className="rounded-full px-3.5 py-2 text-sm font-medium text-[#766d76] transition hover:bg-white hover:text-[#443744]">
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium transition-colors hover:text-[#c74040]"
+              style={{ color: 'var(--color-text-muted)' }}
+            >
               {link.label}
-            </button>
+            </a>
           ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href="/CV_Liora_Toledano_Full-Stack.pdf"
+            download
+            className="rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors hover:border-[#c74040] hover:text-[#c74040]"
+            style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-muted)' }}
+          >
+            CV ↓
+          </a>
+          <a
+            href="#contact"
+            className="rounded px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-85"
+            style={{ background: 'var(--color-accent)' }}
+          >
+            Parlons-en ↗
+          </a>
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <a href={CV_URL} download={CV_FILENAME} className="rounded-full border bg-white/70 px-4 py-2.5 text-xs font-bold text-[#443744] transition hover:-translate-y-0.5 hover:bg-white" style={{ borderColor: 'var(--color-border)' }}>CV <span className="ml-1">↓</span></a>
-          <button onClick={() => scrollTo('contact')} className="rounded-full bg-[#443744] px-5 py-2.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#59495a]">Parlons-en <span className="ml-1">↗</span></button>
-        </div>
-
-        <button onClick={() => setMenuOpen((v) => !v)} className="rounded-full border bg-white/70 p-2.5 lg:hidden" style={{ borderColor: 'var(--color-border)' }} aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOpen}>
-          <div className="flex w-5 flex-col gap-1.5">
-            <span className="h-[2px] w-full rounded-full bg-[#443744]" />
-            <span className="h-[2px] w-3/4 rounded-full bg-[#443744]" />
-          </div>
+        <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
-      </nav>
+      </div>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="mx-3 mt-2 rounded-[1.5rem] border bg-[#fffaf7]/95 p-2 shadow-xl backdrop-blur-xl lg:hidden" style={{ borderColor: 'var(--color-border)' }}>
+      {open && (
+        <div className="border-t md:hidden" style={{ background: 'rgba(13,12,12,0.98)', borderColor: 'var(--color-border)' }}>
+          <div className="flex flex-col px-6 py-4 gap-4">
             {links.map((link) => (
-              <button key={link.section} onClick={() => scrollTo(link.section)} className="block w-full rounded-2xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">
+              <a key={link.href} href={link.href} className="text-sm font-medium" onClick={() => setOpen(false)}>
                 {link.label}
-              </button>
+              </a>
             ))}
-            <a href={CV_URL} download={CV_FILENAME} onClick={() => setMenuOpen(false)} className="block w-full rounded-2xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">Télécharger mon CV ↓</a>
-            <button onClick={() => scrollTo('contact')} className="mt-1 block w-full rounded-2xl bg-[#443744] px-4 py-3 text-left text-sm font-bold text-white">Parlons-en ↗</button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <a
+              href="#contact"
+              className="self-start mt-2 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider text-white"
+              style={{ background: 'var(--color-accent)' }}
+              onClick={() => setOpen(false)}
+            >
+              Parlons-en ↗
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

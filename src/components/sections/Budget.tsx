@@ -1,13 +1,29 @@
 import { motion } from 'framer-motion'
 import { TrendingUp, AlertTriangle, CheckCircle, Euro } from 'lucide-react'
+import { type ReactNode } from 'react'
 
-const budgetStories = [
+interface Decision {
+  icon: ReactNode
+  title: string
+  detail: string
+}
+
+interface BudgetStory {
+  id: string
+  number: string
+  project: string
+  context: string
+  challenge: string
+  decisions: Decision[]
+  result: string
+}
+
+const budgetStories: BudgetStory[] = [
   {
     id: 'dynamicspace',
     number: '01',
     project: 'DynamicSpace',
     context: "18 mois · Équipe de 8 · Projet académique B2B SaaS",
-    color: '#e98b9b',
     challenge: "Un projet ambitieux sur 18 mois, sans financement externe — il fallait prévoir, planifier et ne pas dériver.",
     decisions: [
       {
@@ -18,12 +34,12 @@ const budgetStories = [
       {
         icon: <TrendingUp className="h-4 w-4" />,
         title: 'Comparatif hébergement : VPS vs PaaS vs AWS',
-        detail: "Analyse comparative de 3 solutions d'hébergement selon les critères techniques ET financiers. Résultat : VPS Hetzner retenu pour le meilleur rapport performance/coût dans notre enveloppe. Décision documentée sur Confluence.",
+        detail: "Analyse comparative de 3 solutions d'hébergement selon les critères techniques ET financiers. Résultat : VPS Hetzner retenu pour le meilleur rapport performance/coût. Décision documentée sur Confluence.",
       },
       {
         icon: <AlertTriangle className="h-4 w-4" />,
         title: 'Réserve de contingence de 15%',
-        detail: "Intégrée au plan financier dès le début. Pas une idée de dernière minute — une discipline. Sur 18 mois, les imprévus arrivent. Les avoir financièrement anticipés change tout.",
+        detail: "Intégrée au plan financier dès le début. Pas une idée de dernière minute — une discipline. Sur 18 mois, les imprévus arrivent.",
       },
       {
         icon: <CheckCircle className="h-4 w-4" />,
@@ -32,14 +48,12 @@ const budgetStories = [
       },
     ],
     result: "Livraison dans l'enveloppe budgétaire initiale. Aucun dépassement non anticipé sur 18 mois.",
-    resultColor: '#b9d8c4',
   },
   {
     id: 'cashnow',
     number: '02',
     project: 'CashNow',
     context: "SaaS Fintech · Alternance 2 ans",
-    color: '#b6a2d9',
     challenge: "Les API externes facturent à l'appel. Certaines fonctionnalités peuvent générer des coûts variables et imprévisibles si personne ne les surveille.",
     decisions: [
       {
@@ -64,30 +78,28 @@ const budgetStories = [
       },
     ],
     result: "L'équipe tech a intégré la dimension coût dans ses décisions techniques. Le budget API est devenu un critère de priorisation à part entière.",
-    resultColor: '#a8cce2',
   },
   {
     id: 'azgar',
     number: '03',
     project: 'Azgar Promotion',
     context: "Hôtellerie · Budget client contraint · 10 mois",
-    color: '#f1b095',
-    challenge: "Un client à budget serré, une plateforme complète à livrer (réservation + paiement), et des frais de transaction qui peuvent impacter la rentabilité du client.",
+    challenge: "Un client à budget serré, une plateforme complète à livrer, et des frais de transaction qui peuvent impacter la rentabilité du client.",
     decisions: [
       {
         icon: <Euro className="h-4 w-4" />,
         title: 'Comparatif hébergement : OVH vs Infomaniak vs AWS',
-        detail: "Analyse des 3 solutions selon les besoins techniques (trafic estimé, stockage, bande passante) et les contraintes budgétaires du client. Présentation d'un comparatif clair avec recommandation chiffrée.",
+        detail: "Analyse des 3 solutions selon les besoins techniques et les contraintes budgétaires du client. Présentation d'un comparatif clair avec recommandation chiffrée.",
       },
       {
         icon: <TrendingUp className="h-4 w-4" />,
         title: 'Modélisation des frais Stripe dans le modèle éco',
-        detail: "Calcul des frais Stripe (1,4% + 25 cts/transaction en Europe) intégrés au modèle économique du client. Le client savait combien lui coûtait chaque réservation avant de lancer la plateforme.",
+        detail: "Calcul des frais Stripe (1,4% + 25 cts/transaction en Europe) intégrés au modèle économique du client. Le client savait combien lui coûtait chaque réservation avant de lancer.",
       },
       {
         icon: <AlertTriangle className="h-4 w-4" />,
         title: '3 scénarios budget-délai présentés au client',
-        detail: "Pas uniquement 'voici le devis'. Mais 'voici 3 options selon votre budget : version essentielle, version standard, version complète'. Le client a choisi en connaissance de cause.",
+        detail: "Pas uniquement 'voici le devis'. Mais 'voici 3 options selon votre budget : version essentielle, standard, complète'. Le client a choisi en connaissance de cause.",
       },
       {
         icon: <CheckCircle className="h-4 w-4" />,
@@ -95,25 +107,22 @@ const budgetStories = [
         detail: "Chaque semaine, le budget dépensé était comparé à l'estimé. Les écarts étaient expliqués et les ajustements proposés proactivement — pas en fin de projet.",
       },
     ],
-    result: "Plateforme livrée (réservation + paiement Stripe) dans l'enveloppe budgétaire client. Pas de surprise sur la facture finale.",
-    resultColor: '#b8d7c3',
+    result: "Plateforme livrée dans l'enveloppe budgétaire client. Pas de surprise sur la facture finale.",
   },
 ]
 
 export function Budget() {
   return (
-    <section id="budget" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#1e1b22' }}>
-      <div className="absolute -right-32 top-0 h-[500px] w-[500px] rounded-full bg-[#e98b9b]/10 blur-3xl" aria-hidden="true" />
-      <div className="absolute -left-20 bottom-20 h-[400px] w-[400px] rounded-full bg-[#b6a2d9]/10 blur-3xl" aria-hidden="true" />
-      <div className="absolute left-[40%] top-[30%] h-64 w-64 rounded-full bg-[#f1b095]/8 blur-3xl" aria-hidden="true" />
+    <section id="budget" className="py-24 md:py-32" style={{ background: 'var(--color-bg)' }}>
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
 
-      <div className="relative mx-auto max-w-[1400px] px-5 md:px-8">
+        {/* Header */}
         <motion.div initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="mb-4 text-xs font-black uppercase tracking-[.2em] text-[#f1b095]">04 / BUDGET</p>
-          <h2 className="font-display max-w-5xl text-5xl font-black leading-[.9] tracking-[-.05em] text-white md:text-7xl lg:text-8xl">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[.2em]" style={{ color: 'var(--color-accent)' }}>04 / Budget</p>
+          <h2 className="font-display text-5xl font-black italic leading-[.9] text-white md:text-7xl lg:text-8xl">
             Budget.
             <br />
-            <span style={{ color: '#f1b095' }}>Parce qu&apos;un projet</span>
+            <span style={{ color: 'var(--color-accent)' }}>Parce qu&apos;un projet</span>
             <br />
             sans chiffres n&apos;est
             <br />
@@ -126,89 +135,98 @@ export function Budget() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="mt-8 max-w-2xl text-base leading-7 text-white/60"
+          className="mt-8 max-w-2xl text-sm leading-7"
+          style={{ color: 'rgba(255,255,255,0.5)' }}
         >
-          Trop souvent, la gestion budgétaire est reléguée à la comptabilité. Dans mes projets, elle a été un outil de pilotage à part entière : pour décider, arbitrer, alerter et livrer dans l&apos;enveloppe. Ce n&apos;est pas un détail — c&apos;est ce qui différencie un PM junior d&apos;un PM qui apporte de la valeur.
+          Trop souvent, la gestion budgétaire est reléguée à la comptabilité. Dans mes projets, elle a été un outil de pilotage à part entière : pour décider, arbitrer, alerter et livrer dans l&apos;enveloppe.
         </motion.p>
 
+        {/* Quote card */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="mt-14 rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur-sm md:p-10"
+          className="mt-14 rounded p-8 md:p-10"
+          style={{ border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.04)' }}
         >
-          <p className="text-2xl font-black leading-tight text-white md:text-4xl">
+          <p className="font-display text-2xl font-bold italic text-white md:text-3xl">
             &ldquo;Je parle budget, risques et ROI —{' '}
-            <span style={{ color: '#f1b095' }}>pas seulement tickets et sprints.</span>&rdquo;
+            <span style={{ color: 'var(--color-accent)' }}>pas seulement tickets et sprints.</span>&rdquo;
           </p>
-          <p className="mt-4 text-sm text-white/50">Une compétence acquise sur 3 projets avec des contraintes budgétaires réelles.</p>
+          <p className="mt-4 text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>Une compétence acquise sur 3 projets avec des contraintes budgétaires réelles.</p>
         </motion.div>
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-3">
+        {/* Budget cards */}
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {budgetStories.map((story, index) => (
             <motion.div
               key={story.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="flex flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-sm"
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="flex flex-col overflow-hidden rounded"
+              style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)' }}
             >
-              <div className="p-6 pb-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <div className="p-6 pb-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-5xl font-black" style={{ color: story.color, opacity: 0.4 }}>{story.number}</span>
-                    <h3 className="mt-1 text-2xl font-black text-white">{story.project}</h3>
-                    <p className="mt-1 text-xs text-white/40">{story.context}</p>
+                    <span className="font-display text-5xl font-black" style={{ color: 'var(--color-accent)', opacity: 0.4 }}>{story.number}</span>
+                    <h3 className="mt-1 font-display text-2xl font-black text-white">{story.project}</h3>
+                    <p className="mt-0.5 text-xs" style={{ color: 'rgba(255,255,255,0.35)' }}>{story.context}</p>
                   </div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: `${story.color}20` }}>
-                    <Euro className="h-5 w-5" style={{ color: story.color }} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded" style={{ background: 'rgba(199,64,64,0.15)' }}>
+                    <Euro className="h-4 w-4" style={{ color: 'var(--color-accent)' }} />
                   </div>
                 </div>
-                <div className="mt-4 rounded-xl p-3" style={{ background: `${story.color}12` }}>
-                  <p className="text-xs leading-5 text-white/70"><span className="font-bold" style={{ color: story.color }}>Enjeu : </span>{story.challenge}</p>
+                <div className="mt-4 rounded p-3" style={{ background: 'rgba(199,64,64,0.08)', border: '1px solid rgba(199,64,64,0.2)' }}>
+                  <p className="text-xs leading-5" style={{ color: 'rgba(255,255,255,0.65)' }}>
+                    <span className="font-bold" style={{ color: 'var(--color-accent)' }}>Enjeu : </span>
+                    {story.challenge}
+                  </p>
                 </div>
               </div>
 
               <div className="flex-1 space-y-4 p-6">
                 {story.decisions.map((decision) => (
                   <div key={decision.title} className="flex gap-3">
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: `${story.color}20`, color: story.color }}>
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded" style={{ background: 'rgba(199,64,64,0.15)', color: 'var(--color-accent)' }}>
                       {decision.icon}
                     </div>
                     <div>
                       <p className="text-sm font-bold text-white">{decision.title}</p>
-                      <p className="mt-1 text-xs leading-5 text-white/50">{decision.detail}</p>
+                      <p className="mt-1 text-xs leading-5" style={{ color: 'rgba(255,255,255,0.45)' }}>{decision.detail}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="m-4 mt-0 rounded-2xl p-4" style={{ background: `${story.resultColor}15` }}>
+              <div className="m-4 mt-0 rounded p-4" style={{ background: 'rgba(199,64,64,0.1)', border: '1px solid rgba(199,64,64,0.2)' }}>
                 <div className="flex items-start gap-2">
-                  <CheckCircle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: story.resultColor }} />
-                  <p className="text-xs font-semibold leading-5" style={{ color: story.resultColor }}>{story.result}</p>
+                  <CheckCircle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--color-accent)' }} />
+                  <p className="text-xs font-semibold leading-5" style={{ color: 'var(--color-accent)' }}>{story.result}</p>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
 
+        {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 grid gap-4 sm:grid-cols-3"
+          className="mt-12 grid gap-4 sm:grid-cols-3"
         >
           {[
-            { number: '3', label: 'projets avec contraintes budgétaires réelles', color: '#e98b9b' },
-            { number: '0', label: 'dépassement non anticipé sur 18 mois de DynamicSpace', color: '#b6a2d9' },
-            { number: '100%', label: "des livraisons dans l'enveloppe budgétaire définie", color: '#f1b095' },
+            { number: '3', label: 'projets avec contraintes budgétaires réelles' },
+            { number: '0', label: 'dépassement non anticipé sur 18 mois de DynamicSpace' },
+            { number: '100%', label: "des livraisons dans l'enveloppe budgétaire définie" },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center">
-              <p className="text-5xl font-black" style={{ color: stat.color }}>{stat.number}</p>
-              <p className="mt-2 text-xs leading-5 text-white/50">{stat.label}</p>
+            <div key={stat.label} className="rounded p-6 text-center" style={{ border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.03)' }}>
+              <p className="font-display text-5xl font-black" style={{ color: 'var(--color-accent)' }}>{stat.number}</p>
+              <p className="mt-2 text-xs leading-5" style={{ color: 'rgba(255,255,255,0.4)' }}>{stat.label}</p>
             </div>
           ))}
         </motion.div>
