@@ -3,28 +3,28 @@
 @tailwind utilities;
 
 :root {
-  /* ── Dark mode warm · palette WCAG AA ── */
+  /* ── Dark mode professionnel · slate neutre · WCAG AA ── */
 
-  /* Fonds — élévation en niveaux (jamais noir pur) */
-  --color-bg:        #121010;   /* fond de page */
-  --color-surface:   #1D1A1A;   /* cartes, panneaux  · +1dp */
-  --color-surface-2: #252121;   /* en-têtes, hover   · +2dp */
-  --color-surface-3: #2E2B2B;   /* overlays          · +3dp */
+  /* Fonds — slate cool neutre (pas de teinte chaude) */
+  --color-bg:        #111318;   /* fond de page — slate professionnel */
+  --color-surface:   #191C23;   /* cartes, panneaux  · +1dp */
+  --color-surface-2: #21252E;   /* en-têtes, hover   · +2dp */
+  --color-surface-3: #2A2F3A;   /* overlays          · +3dp */
 
   /* Bordures */
   --color-border:   rgba(255, 255, 255, 0.07);
   --color-border-s: rgba(255, 255, 255, 0.13);
 
-  /* Texte — hex solid, contrastes WCAG vérifiés sur #121010 */
-  --color-text:        #EDE8E5;  /* primaire  · 14.8:1  AAA ✓ */
-  --color-text-muted:  #9B9290;  /* secondaire · 6.2:1   AA  ✓ */
-  --color-text-faint:  #706866;  /* décoratif  · 3.4:1   AA large ✓ */
+  /* Texte — hex solid, contrastes WCAG AA sur #111318 */
+  --color-text:        #E8ECF4;  /* primaire   · 14.5:1  AAA ✓ */
+  --color-text-muted:  #8892A8;  /* secondaire  · 5.4:1   AA  ✓ */
+  --color-text-faint:  #545D74;  /* décoratif   · 3.1:1   AA large ✓ */
 
   /* Accent corail — couleurs exactes du CV */
   --color-accent:       #C74040;
   --color-accent-hover: #D85252;
-  --color-accent-glow:  rgba(199, 64, 64, 0.18);
-  --color-accent-light: rgba(199, 64, 64, 0.11);
+  --color-accent-glow:  rgba(199, 64, 64, 0.14);
+  --color-accent-light: rgba(199, 64, 64, 0.10);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

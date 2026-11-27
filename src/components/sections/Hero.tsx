@@ -30,8 +30,8 @@ export function Hero() {
       {/* Soft grid */}
       <div className="absolute inset-0 soft-grid" aria-hidden="true" />
 
-      {/* Accent glow */}
-      <div className="absolute top-1/4 right-0 h-96 w-96 rounded-full blur-3xl opacity-20" style={{ background: 'var(--color-accent)' }} aria-hidden="true" />
+      {/* Subtle glow — très discret, non coloré */}
+      <div className="absolute top-1/3 right-1/4 h-80 w-80 rounded-full blur-3xl opacity-[0.04]" style={{ background: '#ffffff' }} aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid min-h-screen grid-cols-1 gap-0 lg:grid-cols-[1fr_480px]">
