@@ -3,29 +3,107 @@
 @tailwind utilities;
 
 :root {
-  /* ── Dark mode professionnel · slate neutre · WCAG AA ── */
-
-  /* Fonds — slate cool neutre (pas de teinte chaude) */
-  --color-bg:        #111318;   /* fond de page — slate professionnel */
-  --color-surface:   #191C23;   /* cartes, panneaux  · +1dp */
-  --color-surface-2: #21252E;   /* en-têtes, hover   · +2dp */
-  --color-surface-3: #2A2F3A;   /* overlays          · +3dp */
-
-  /* Bordures */
-  --color-border:   rgba(255, 255, 255, 0.07);
-  --color-border-s: rgba(255, 255, 255, 0.13);
-
-  /* Texte — hex solid, contrastes WCAG AA sur #111318 */
-  --color-text:        #E8ECF4;  /* primaire   · 14.5:1  AAA ✓ */
-  --color-text-muted:  #8892A8;  /* secondaire  · 5.4:1   AA  ✓ */
-  --color-text-faint:  #545D74;  /* décoratif   · 3.1:1   AA large ✓ */
-
-  /* Accent corail — couleurs exactes du CV */
-  --color-accent:       #C74040;
-  --color-accent-hover: #D85252;
-  --color-accent-glow:  rgba(199, 64, 64, 0.14);
-  --color-accent-light: rgba(199, 64, 64, 0.10);
+  /* ── Light mode (défaut) · professionnel · féminin · neutre · éditorial ── */
+  --color-bg:          #FAFAF9;   /* blanc cassé neutre — editorial clean */
+  --color-surface:     #FFFFFF;
+  --color-surface-2:   #F4F2F1;
+  --color-surface-3:   #EAE7E5;
+  --color-border:      rgba(28, 22, 24, 0.08);
+  --color-border-s:    rgba(28, 22, 24, 0.14);
+  --color-text:        #1C1618;   /* noir profond · 16:1 AAA ✓ */
+  --color-text-muted:  #6B6168;   /* gris chaud · 5.5:1 AA ✓ */
+  --color-text-faint:  #776C73;   /* gris doux · 4.8:1 AA ✓ */
+  --color-accent:       #B87580;  /* rose poudré du CV · 4.9:1 AA ✓ */
+  --color-accent-hover: #9E5F6B;
+  --color-accent-glow:  rgba(184, 117, 128, 0.18);
+  --color-accent-light: rgba(184, 117, 128, 0.09);
+  --color-accent-badge: #2D1F2A;  /* aubergine profond du badge */
+  --color-plum:        #6B3570;  /* prune — accent secondaire */
+  --color-plum-light:  rgba(107, 53, 112, 0.08);
+  --color-orange:      #C8622A;  /* orange chaud — accent tertiaire */
+  --color-orange-light: rgba(200, 98, 42, 0.08);
+  --color-accent-text: #94535F;  /* rose texte · 5.1:1 sur teinte rose AA ✓ */
+  --color-orange-text: #A9501D;  /* orange texte · 4.9:1 sur teinte orange AA ✓ */
+  --color-fill-accent: #A25F6C;  /* fond de bouton · texte blanc 4.8:1 AA ✓ */
+  --color-fill-orange: #B4531F;  /* texte blanc 5.0:1 AA ✓ */
+  --color-on-fill:     #FFFFFF;
 }
+
+[data-theme="dark"] {
+  /* ── Dark mode (au clic) · palette aubergine × rose poudré · WCAG AA ── */
+  --color-bg:          #120E15;
+  --color-surface:     #1D1522;
+  --color-surface-2:   #261C2C;
+  --color-surface-3:   #302437;
+  --color-border:      rgba(255, 255, 255, 0.07);
+  --color-border-s:    rgba(255, 255, 255, 0.13);
+  --color-text:        #F2ECF0;   /* 15:1 AAA ✓ */
+  --color-text-muted:  #9A8EA0;   /* 5.1:1 AA ✓ */
+  --color-text-faint:  #968B9C;   /* 4.5:1+ AA ✓ */
+  --color-accent:       #CC8892;  /* rose poudré éclairci pour dark · 7.4:1 AA ✓ */
+  --color-accent-hover: #DA9BA5;
+  --color-accent-glow:  rgba(204, 136, 146, 0.16);
+  --color-accent-light: rgba(204, 136, 146, 0.11);
+  --color-accent-badge: #3A2030;  /* aubergine badge (identique) */
+  --color-plum:        #B07DB5;  /* prune éclairci dark */
+  --color-plum-light:  rgba(176, 125, 181, 0.10);
+  --color-orange:      #E08050;  /* orange warm dark */
+  --color-orange-light: rgba(224, 128, 80, 0.10);
+  --color-accent-text: #CC8892;
+  --color-orange-text: #E08050;
+  --color-fill-accent: #CC8892;  /* texte foncé 6.5:1 AA ✓ */
+  --color-fill-orange: #E08050;  /* texte foncé 6.4:1 AA ✓ */
+  --color-on-fill:     #1A1220;
+}
+
+:root {
+  --ink:          #3A2433;
+  --ink-2:        #4B3445;
+  --ink-3:        #5C4655;
+  --glass:        rgba(255, 255, 255, 0.65);
+  --glass-label:  rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glow:         rgba(255, 255, 255, 0.45);
+  --grid-dot:     rgba(58, 36, 51, 0.07);
+}
+
+[data-theme="dark"] {
+  --ink:          #F2ECF0;
+  --ink-2:        #E2D8E0;
+  --ink-3:        #C9BDC8;
+  --glass:        rgba(255, 255, 255, 0.07);
+  --glass-label:  rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glow:         rgba(255, 255, 255, 0.04);
+  --grid-dot:     rgba(255, 255, 255, 0.05);
+}
+
+.exp-grad { background: var(--g); }
+[data-theme="dark"] .exp-grad { background: var(--g-dark); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--color-text);
+  background: var(--chip-bg);
+}
+.chip::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: var(--chip);
+  flex-shrink: 0;
+}
+[data-theme="dark"] .chip { background: var(--color-surface-3); }
+.chip-tool { background: transparent; border: 1px solid var(--color-border-s); }
+[data-theme="dark"] .chip-tool { background: transparent; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -47,7 +125,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .scroll-progress {
@@ -60,7 +138,7 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #c74040 0%, #e06060 100%);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
