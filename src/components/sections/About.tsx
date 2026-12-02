@@ -165,15 +165,17 @@ const skillPhases = [
 const formations = [
   {
     year: '2023 – 2026',
-    degree: 'Pre-MSc & MSc Pro — Expert IA / Data (Bac+5)',
-    school: 'Epitech · Le Kremlin-Bicêtre',
-    detail: "Trois ans à Epitech, centrés sur le développement informatique et la conception logicielle. Approche pratique par projets évalués par des professionnels. DynamicSpace comme projet de fin d'études de 18 mois.",
+    degree: "MSc Pro — Architecte de systèmes d'information",
+    school: 'Epitech · Le Kremlin-Bicêtre · Titre RNCP niveau 7 (Bac+5)',
+    detail: "Un cursus de trois ans fondé sur la pédagogie par projets : travail en équipe, respect des délais et présentation des livrables devant des professionnels. C'est dans ce cadre que j'ai piloté DynamicSpace, mon projet de fin d'études de 18 mois, en tant que cheffe de projet. À Epitech, la piscine m'a appris à travailler vite, en autonomie, et à m'organiser sous forte contrainte de temps. C'est un réflexe que je garde en gestion de projet.",
+    pm: ['Pilotage de DynamicSpace', 'Équipe de 8 développeurs', 'Soutenances devant des professionnels', 'Tableaux de gestion de projet tenus à jour pour chaque projet, sur 3 ans'],
   },
   {
     year: '2021 – 2023',
     degree: 'BTS SIO — option SLAM (Bac+2)',
     school: 'ORT Daniel Mayer · Montreuil',
-    detail: "Les bases du développement informatique — conception d'applications, analyse des besoins, cycle de vie logiciel. Alternance chez Azgar Promotion — première gestion de projet autonome en contexte international.",
+    detail: "Une formation pour comprendre comment se construit une application : analyse des besoins, conception et cycle de vie d'un projet logiciel. En alternance chez Azgar Promotion, j'y ai mené ma première gestion de projet autonome, dans un contexte international.",
+    pm: ['Analyse des besoins', "Cycle de vie d'un projet", 'Premier projet piloté en alternance'],
   },
 ]
 
@@ -516,6 +518,7 @@ export function About() {
               </span>
             }
           />
+
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {formations.map((f, i) => (
               <motion.article
@@ -534,6 +537,21 @@ export function About() {
                 <h3 className="mt-5 text-xl font-black leading-tight">{f.degree}</h3>
                 <p className="mt-1 text-sm font-semibold" style={{ color: 'var(--color-text-muted)' }}>{f.school}</p>
                 <p className="mt-4 text-sm leading-6" style={{ color: 'var(--color-text-muted)' }}>{f.detail}</p>
+                <div className="mt-5 rounded-xl p-4" style={{ background: 'var(--color-accent-light)' }}>
+                  <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent-text)' }}>Côté gestion de projet</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {f.pm.map((item) => (
+                      <li
+                        key={item}
+                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
+                        style={{ background: 'var(--color-surface)', color: 'var(--color-text)' }}
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" style={{ color: 'var(--color-accent-text)' }} aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </motion.article>
             ))}
           </div>
