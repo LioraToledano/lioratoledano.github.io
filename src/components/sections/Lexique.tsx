@@ -12,7 +12,7 @@ const terms = [
     id: 'backlog',
     number: '01',
     term: 'Backlog',
-    definition: "Plus qu'une liste de tâches — c'est la mémoire organisée du produit. Je le structure en épopées, stories et sous-tâches, avec des niveaux de priorité clairs pour que chaque sprint parte sur une vision partagée.",
+    definition: "Plus qu'une liste de tâches — c'est la mémoire organisée du produit. Je le structure en epics, stories et sous-tâches, avec des niveaux de priorité clairs pour que chaque sprint parte sur une vision partagée.",
     exemple: "Chez CashNow : backlog de plus de 200 tickets maintenus en continu, avec estimation et priorisation à chaque sprint planning.",
   },
   {
@@ -27,7 +27,7 @@ const terms = [
     number: '03',
     term: 'Recette',
     definition: "Le moment où l'on vérifie que ce qui a été développé répond bien au besoin exprimé. Je rédige les fiches de test, je coordonne les validations métier, puis on reteste l'ensemble de l'application pour s'assurer qu'aucune modification n'a provoqué d'effet de bord avant la mise en production. Aucune MEP sans recette validée.",
-    exemple: "Chez CashNow : fiches de test fonctionnelles rédigées avant chaque mise en production, et tests sur l'environnement de staging à partir de cas d'usage pour repérer les effets de bord avant qu'ils n'arrivent en production.",
+    exemple: "Chez CashNow : fiches de test fonctionnelles rédigées avant chaque mise en production, et tests sur l'environnement de pré-production à partir de cas d'usage pour repérer les effets de bord avant qu'ils n'arrivent en production.",
   },
   {
     id: 'moscow',
@@ -41,7 +41,7 @@ const terms = [
     number: '05',
     term: 'Jalon',
     definition: "Les points de non-retour du projet. Je les planifie en amont, je les tiens à jour, et je les communique régulièrement. Un jalon manqué, c'est un signal d'alarme — pas une surprise.",
-    exemple: "DynamicSpace : 8 jalons académiques sur 18 mois, tous tenus dans les délais. Suivi hebdomadaire sur tableau de bord Confluence.",
+    exemple: "DynamicSpace : 6 jalons académiques sur 18 mois, tous tenus dans les délais. Suivi hebdomadaire sur tableau de bord Confluence.",
   },
   {
     id: 'userstory',
@@ -89,7 +89,7 @@ const terms = [
     id: 'confluence',
     number: '12',
     term: 'Confluence',
-    definition: "Mon espace de documentation vivante. Je l'utilise pour centraliser les specs, les comptes rendus, les décisions d'architecture et les guides utilisateur, pour que toute l'équipe trouve facilement une information claire et à jour.",
+    definition: "Mon espace de documentation vivante. Je l'utilise pour centraliser les spécifications, les comptes rendus, les décisions d'architecture et les guides utilisateur, pour que toute l'équipe trouve facilement une information claire et à jour.",
     exemple: "DynamicSpace + CashNow : documentation maintenue à jour en temps réel. Tableau de bord d'avancement visible par toute l'équipe.",
   },
 ]
